@@ -1,0 +1,212 @@
+{
+  "summary": "The owner describes a short quote path. He measures on paper the same week, the office prepares the quote in Excel, he approves it, and the quote goes out the same day. Production starts once the client pays the deposit. He says the process is fine, and that the real gap is finding new clients. This version only has his account.",
+  "actors": [
+    {
+      "id": "actor_owner",
+      "role": "Owner",
+      "description": "Does the sales calls and measures on site."
+    },
+    {
+      "id": "actor_office",
+      "role": "Office worker",
+      "description": "Prepares the quote in Excel and sends it."
+    },
+    {
+      "id": "actor_workshop",
+      "role": "Workshop worker",
+      "description": "Starts cutting after the deposit is paid."
+    }
+  ],
+  "process": {
+    "name": "Quote to production",
+    "steps": [
+      {
+        "id": "step_start",
+        "type": "start",
+        "label": "Client asks for quote",
+        "description": "A client calls the owner about a custom kitchen or wardrobe.",
+        "actorId": "actor_owner",
+        "tool": "phone",
+        "isManual": false,
+        "waitTime": null,
+        "evidence": [
+          {
+            "sourceId": "src_owner",
+            "quote": "They call me.",
+            "location": "L2",
+            "speakerRole": "Owner",
+            "verified": true,
+            "matchedLocation": "L2"
+          }
+        ],
+        "editedBy": null
+      },
+      {
+        "id": "step_measure",
+        "type": "task",
+        "label": "Measure on site",
+        "description": "The owner measures the room the same week and writes it on paper.",
+        "actorId": "actor_owner",
+        "tool": "paper",
+        "isManual": true,
+        "waitTime": "same week",
+        "evidence": [
+          {
+            "sourceId": "src_owner",
+            "quote": "When a client calls, I go and measure the same week, and the quote goes out the same day after that.",
+            "location": "L4",
+            "speakerRole": "Owner",
+            "verified": true,
+            "matchedLocation": "L4"
+          },
+          {
+            "sourceId": "src_owner",
+            "quote": "I take the measurements on paper, it's quick, I've done it for twenty years.",
+            "location": "L6",
+            "speakerRole": "Owner",
+            "verified": true,
+            "matchedLocation": "L6"
+          }
+        ],
+        "editedBy": null
+      },
+      {
+        "id": "step_prepare",
+        "type": "task",
+        "label": "Prepare quote",
+        "description": "The office worker builds the quote in Excel from the owner's measurements.",
+        "actorId": "actor_office",
+        "tool": "excel",
+        "isManual": true,
+        "waitTime": "same day",
+        "evidence": [
+          {
+            "sourceId": "src_owner",
+            "quote": "The office lives in Excel.",
+            "location": "L32",
+            "speakerRole": "Owner",
+            "verified": true,
+            "matchedLocation": "L32"
+          }
+        ],
+        "editedBy": null
+      },
+      {
+        "id": "step_approve",
+        "type": "task",
+        "label": "Approve quote",
+        "description": "The owner checks the quote the same day and says it can go out.",
+        "actorId": "actor_owner",
+        "tool": "in_person",
+        "isManual": true,
+        "waitTime": "same day",
+        "evidence": [
+          {
+            "sourceId": "src_owner",
+            "quote": "I look at it the same day. If the numbers are right, it goes out.",
+            "location": "L12",
+            "speakerRole": "Owner",
+            "verified": true,
+            "matchedLocation": "L12"
+          }
+        ],
+        "editedBy": null
+      },
+      {
+        "id": "step_send",
+        "type": "task",
+        "label": "Send quote",
+        "description": "The office sends the quote by email the same day, after the owner has approved it.",
+        "actorId": "actor_office",
+        "tool": "email",
+        "isManual": false,
+        "waitTime": "same day",
+        "evidence": [
+          {
+            "sourceId": "src_owner",
+            "quote": "The office sends the email. I have already said yes.",
+            "location": "L14",
+            "speakerRole": "Owner",
+            "verified": true,
+            "matchedLocation": "L14"
+          }
+        ],
+        "editedBy": null
+      },
+      {
+        "id": "step_deposit",
+        "type": "task",
+        "label": "Take the deposit",
+        "description": "Work does not start until the client has paid the deposit.",
+        "actorId": "actor_owner",
+        "tool": "unknown",
+        "isManual": true,
+        "waitTime": null,
+        "evidence": [
+          {
+            "sourceId": "src_owner",
+            "quote": "Production starts as soon as the client pays the deposit.",
+            "location": "L20",
+            "speakerRole": "Owner",
+            "verified": true,
+            "matchedLocation": "L20"
+          }
+        ],
+        "editedBy": null
+      },
+      {
+        "id": "step_produce",
+        "type": "task",
+        "label": "Start production",
+        "description": "Once the deposit is in, the office tells the workshop and cutting can start.",
+        "actorId": "actor_workshop",
+        "tool": "in_person",
+        "isManual": true,
+        "waitTime": null,
+        "evidence": [
+          {
+            "sourceId": "src_owner",
+            "quote": "The office does. Once the money is in, they can start cutting.",
+            "location": "L22",
+            "speakerRole": "Owner",
+            "verified": true,
+            "matchedLocation": "L22"
+          }
+        ],
+        "editedBy": null
+      },
+      {
+        "id": "step_end",
+        "type": "end",
+        "label": "Order in production",
+        "description": "The job is in the workshop.",
+        "actorId": "actor_workshop",
+        "tool": "none",
+        "isManual": false,
+        "waitTime": null,
+        "evidence": [],
+        "editedBy": null
+      }
+    ],
+    "flows": [
+      { "id": "flow_1", "from": "step_start", "to": "step_measure", "label": null, "isLoopBack": false },
+      { "id": "flow_2", "from": "step_measure", "to": "step_prepare", "label": null, "isLoopBack": false },
+      { "id": "flow_3", "from": "step_prepare", "to": "step_approve", "label": null, "isLoopBack": false },
+      { "id": "flow_4", "from": "step_approve", "to": "step_send", "label": null, "isLoopBack": false },
+      { "id": "flow_5", "from": "step_send", "to": "step_deposit", "label": null, "isLoopBack": false },
+      { "id": "flow_6", "from": "step_deposit", "to": "step_produce", "label": null, "isLoopBack": false },
+      { "id": "flow_7", "from": "step_produce", "to": "step_end", "label": null, "isLoopBack": false }
+    ]
+  },
+  "contradictions": [],
+  "problems": [],
+  "assumptions": [
+    {
+      "id": "assumption_same_day",
+      "statement": "Same-day quote path is only the owner's account.",
+      "basis": "The owner says the quote goes out the same day and that the process is fine. The office and the workshop have not been heard, and there is no spreadsheet in the workspace yet.",
+      "questionForNextInterview": "Ask the office worker how long a quote actually takes, and whether the measurements arrive complete.",
+      "editedBy": null
+    }
+  ]
+}

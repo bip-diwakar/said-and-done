@@ -1,0 +1,44 @@
+Interviewer: When does a job arrive in the workshop?
+Workshop worker: After the client has accepted. We do not see the enquiry.
+Interviewer: What do you receive?
+Workshop worker: We get the printed quote and the owner's sketch. Very often the sketch doesn't match the quote.
+Interviewer: What do you do when they don't match?
+Workshop worker: Then we call the owner or go measure again ourselves. That's half a day lost, maybe once a week.
+Interviewer: Who goes back to measure?
+Workshop worker: Me, or one of the two fitters if they are not already out on a job. We should not be measuring. That was supposed to be done.
+Interviewer: How do you know you can start cutting?
+Workshop worker: Nobody tells us the deposit is paid, we find out when the office says start.
+Interviewer: Is there a board or a message?
+Workshop worker: No. We keep the cutting list on paper on the wall.
+Interviewer: What if the owner is not around?
+Workshop worker: If the owner is away, nothing moves. He's the only one who knows the details.
+Interviewer: Can the office answer those questions?
+Workshop worker: Sometimes the widths, not the "what did the client actually want". That lives in his head and in the sketch.
+Interviewer: How often does the sketch disagree with the quote?
+Workshop worker: Often enough that we check every job before we cut. Once a week we send someone back.
+Interviewer: What does a lost half day cost you?
+Workshop worker: The cutting list slips. The fitters turn up and the carcass is not ready.
+Interviewer: What tools do you use?
+Workshop worker: Pencil, the paper list, and the saws. Nothing is in a system.
+Interviewer: What would you want from the office?
+Workshop worker: One sheet that matches the sketch, and a clear "deposit is in, start". Not a shout from the doorway.
+Interviewer: Is there a job like that at the moment?
+Workshop worker: Yes. A kitchen where the socket positions on the sketch are not on the quote. We are waiting.
+Interviewer: How does a normal week start?
+Workshop worker: Monday I look at the paper list on the wall and see what the office brought over on Friday.
+Interviewer: Are the two fitters on that list?
+Workshop worker: Their names are on the jobs, yes. They install. They do not plan the cutting.
+Interviewer: What do you need before you can cut a carcass?
+Workshop worker: The printed quote, a sketch that matches it, and someone telling us the deposit is in.
+Interviewer: What happens if only two of those three are there?
+Workshop worker: We wait. Cutting the wrong thing is worse than waiting a day.
+Interviewer: Where do offcuts and mistakes get written down?
+Workshop worker: In the margin of the paper list. There is no other record.
+Interviewer: Does the owner come into the workshop every day?
+Workshop worker: Most days, early. If he is measuring out of town, we do not see him until evening.
+Interviewer: Can you change a measurement yourself?
+Workshop worker: We can measure again. We cannot decide a price or a discount. That is not our job.
+Interviewer: What should we ask him that you cannot answer?
+Workshop worker: Why the sketch and the quote are allowed to disagree. I only see the result.
+Interviewer: Thank you. We will compare this with what the owner and the office told us.
+Workshop worker: Please do. I am happy to say it here. I would not put it on a form with my name on it.

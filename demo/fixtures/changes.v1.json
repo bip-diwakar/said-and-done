@@ -1,0 +1,22 @@
+{
+  "lines": ["Initial diagnosis from the owner interview"],
+  "stepsAdded": [
+    "Client asks for quote",
+    "Measure on site",
+    "Prepare quote",
+    "Approve quote",
+    "Send quote",
+    "Take the deposit",
+    "Start production",
+    "Order in production"
+  ],
+  "stepsRemoved": [],
+  "stepsRelabelled": [],
+  "contradictionsAdded": [],
+  "contradictionsRemoved": [],
+  "problemsAdded": [],
+  "problemsRemoved": [],
+  "rankChanges": [],
+  "assumptionsAdded": ["Same-day quote path is only the owner's account"],
+  "assumptionsRemoved": []
+}

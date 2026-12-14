@@ -1,0 +1,42 @@
+Interviewer: Thanks for making time this evening. Can you walk me through what happens when someone wants a kitchen or a wardrobe?
+Owner: They call me. Most of our work is custom kitchens and wardrobes. Nine of us, but I still do the sales myself.
+Interviewer: What happens right after that call?
+Owner: When a client calls, I go and measure the same week, and the quote goes out the same day after that.
+Interviewer: You measure yourself?
+Owner: Always. I take the measurements on paper, it's quick, I've done it for twenty years.
+Interviewer: What do you write down?
+Owner: Widths, heights, where the doors go. I sketch the room on the same sheet.
+Interviewer: And then the quote?
+Owner: Ana in the office prepares the quote in Excel and I approve it.
+Interviewer: How long does that approval take?
+Owner: I look at it the same day. If the numbers are right, it goes out.
+Interviewer: Who sends it to the client?
+Owner: The office sends the email. I have already said yes.
+Interviewer: What about discounts?
+Owner: Discounts, the office can decide small ones on their own.
+Interviewer: How small?
+Owner: Five percent, ten percent, that sort of thing. They know our regulars.
+Interviewer: What happens when the client says yes?
+Owner: Production starts as soon as the client pays the deposit.
+Interviewer: Who tells the workshop?
+Owner: The office does. Once the money is in, they can start cutting.
+Interviewer: Where do the jobs get stuck?
+Owner: They don't, really. We are busy, which is a good problem.
+Interviewer: Is there anything you would change in the way a quote is done?
+Owner: Our problem is we don't get enough new clients, honestly. The process is fine.
+Interviewer: You said you don't get enough new clients. Where do the ones you have come from?
+Owner: Mostly people who already know us. A neighbour, a builder we have worked with.
+Interviewer: Do you follow up if a quote goes quiet?
+Owner: I might call them the week after. If they don't answer, we move on.
+Interviewer: What tools do you use day to day?
+Owner: The phone, a tape measure, and paper. The office lives in Excel. I don't.
+Interviewer: Do clients send photos?
+Owner: Clients send me photos sometimes. I still go and measure. A photo is not a measurement.
+Interviewer: Who else should we talk to?
+Owner: The office, and the lead in the workshop. The fitters are out on site most days.
+Interviewer: How many jobs are waiting on a quote right now?
+Owner: A handful. I could not tell you the number without asking the office.
+Interviewer: Anything we should not assume?
+Owner: Don't assume we are disorganised. I have done this for twenty years. I know every job.
+Interviewer: Thank you. We will come back if a number does not match what we hear from the others.
+Owner: Of course. Come in the evening. Days are for the workshop.

@@ -1,0 +1,13 @@
+R1: quote_id | client | request_date | measured_date | sent_date | days_to_quote | measurements_complete | discount_pct | discount_approved_by | channel_for_measurements
+R2: Q-1041 | Hotel Mira | 2026-01-06 | 2026-01-08 | 2026-01-12 | 6 | no | 0 |  | paper
+R3: Q-1042 | Cafe Largo | 2026-01-09 | 2026-01-10 | 2026-01-13 | 4 | no | 5 | owner | whatsapp photo
+R4: Q-1043 | Flat 4B | 2026-01-13 | 2026-01-13 | 2026-01-14 | 1 | yes | 0 |  | paper
+R5: Q-1044 | School hall | 2026-01-15 | 2026-01-17 | 2026-01-21 | 6 | no | 10 | owner | paper
+R6: Q-1045 | Rua Nova | 2026-01-20 | 2026-01-22 | 2026-01-26 | 6 | no | 3 | owner | whatsapp photo
+R7: Q-1046 | Clinic wait | 2026-01-22 | 2026-01-23 | 2026-01-23 | 1 | yes | 0 |  | paper
+R8: Q-1047 | Loft east | 2026-01-27 | 2026-01-29 | 2026-02-02 | 6 | no | 5 | owner | whatsapp photo
+R9: Q-1048 | Bakery counter | 2026-02-02 | 2026-02-04 | 2026-02-06 | 4 | yes | 0 |  | paper
+R10: Q-1049 | Library desk | 2026-02-05 | 2026-02-06 | 2026-02-10 | 5 | no | 8 | owner | paper
+R11: Q-1050 | House 18 | 2026-02-10 | 2026-02-12 | 2026-02-16 | 6 | no | 0 |  | whatsapp photo
+R12: Q-1051 | Shop front | 2026-02-16 | 2026-02-17 | 2026-02-19 | 3 | yes | 5 | owner | paper
+R13: Q-1052 | Attic room | 2026-02-18 | 2026-02-20 | 2026-02-23 | 5 | yes | 0 |  | whatsapp photo

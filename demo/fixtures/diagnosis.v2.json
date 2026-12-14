@@ -1,0 +1,674 @@
+{
+  "summary": "The quote path is slower and less certain than the owner describes. Measurements often arrive incomplete, so the office waits and the workshop sometimes measures again. On the quotes sheet, most jobs take three to six days, not the same day, and every discount is approved by the owner. The first thing to fix is the measurement intake, before automating the quote itself.",
+  "actors": [
+    {
+      "id": "actor_owner",
+      "role": "Owner",
+      "description": "Takes the sales calls, measures on site, and approves quotes and discounts."
+    },
+    {
+      "id": "actor_office",
+      "role": "Office worker",
+      "description": "Types measurements and supplier prices into Excel, sends the quote, and walks the printed quote to the workshop."
+    },
+    {
+      "id": "actor_workshop",
+      "role": "Workshop worker",
+      "description": "Checks the sketch against the quote, sometimes measures again, and starts cutting when told the deposit is in."
+    }
+  ],
+  "process": {
+    "name": "Quote to production",
+    "steps": [
+      {
+        "id": "step_start",
+        "type": "start",
+        "label": "Client asks for quote",
+        "description": "A client calls the owner about a custom kitchen or wardrobe.",
+        "actorId": "actor_owner",
+        "tool": "phone",
+        "isManual": false,
+        "waitTime": null,
+        "evidence": [
+          {
+            "sourceId": "src_owner",
+            "quote": "They call me.",
+            "location": "L2",
+            "speakerRole": "Owner",
+            "verified": true,
+            "matchedLocation": "L2"
+          }
+        ],
+        "editedBy": null
+      },
+      {
+        "id": "step_measure",
+        "type": "task",
+        "label": "Measure on site",
+        "description": "The owner measures on paper, or sometimes sends a photo. The sheet is often missing a dimension.",
+        "actorId": "actor_owner",
+        "tool": "paper",
+        "isManual": true,
+        "waitTime": "same week",
+        "evidence": [
+          {
+            "sourceId": "src_owner",
+            "quote": "I take the measurements on paper, it's quick, I've done it for twenty years.",
+            "location": "L6",
+            "speakerRole": "Owner",
+            "verified": true,
+            "matchedLocation": "L6"
+          },
+          {
+            "sourceId": "src_office",
+            "quote": "I get the owner's paper sheet, sometimes a photo on WhatsApp, and I type everything into the Excel template.",
+            "location": "L4",
+            "speakerRole": "Office worker",
+            "verified": true,
+            "matchedLocation": "L4"
+          }
+        ],
+        "editedBy": null
+      },
+      {
+        "id": "step_check",
+        "type": "decision",
+        "label": "Measurements complete?",
+        "description": "The office checks the sheet for missing heights and socket positions before typing the quote.",
+        "actorId": "actor_office",
+        "tool": "paper",
+        "isManual": true,
+        "waitTime": null,
+        "evidence": [
+          {
+            "sourceId": "src_office",
+            "quote": "Half the time a measurement is missing, the height of the wall or the socket positions, so I have to ask him again and he's on site, so I wait.",
+            "location": "L6",
+            "speakerRole": "Office worker",
+            "verified": true,
+            "matchedLocation": "L6"
+          }
+        ],
+        "editedBy": null
+      },
+      {
+        "id": "step_prepare",
+        "type": "task",
+        "label": "Prepare quote",
+        "description": "The office types the sheet into the Excel template. A quote usually takes three to five days.",
+        "actorId": "actor_office",
+        "tool": "excel",
+        "isManual": true,
+        "waitTime": "3-5 days",
+        "evidence": [
+          {
+            "sourceId": "src_office",
+            "quote": "A quote usually takes three to five days, more if he's busy.",
+            "location": "L8",
+            "speakerRole": "Office worker",
+            "verified": true,
+            "matchedLocation": "L8"
+          }
+        ],
+        "editedBy": null
+      },
+      {
+        "id": "step_prices",
+        "type": "task",
+        "label": "Copy supplier prices",
+        "description": "The office copies material prices out of the supplier PDF by hand for every quote.",
+        "actorId": "actor_office",
+        "tool": "excel",
+        "isManual": true,
+        "waitTime": null,
+        "evidence": [
+          {
+            "sourceId": "src_office",
+            "quote": "Every quote I copy the material prices from the supplier PDF by hand.",
+            "location": "L12",
+            "speakerRole": "Office worker",
+            "verified": true,
+            "matchedLocation": "L12"
+          }
+        ],
+        "editedBy": null
+      },
+      {
+        "id": "step_approve",
+        "type": "task",
+        "label": "Approve quote",
+        "description": "The owner approves the quote. Any discount, including a small one, waits on a WhatsApp reply from him.",
+        "actorId": "actor_owner",
+        "tool": "whatsapp",
+        "isManual": true,
+        "waitTime": null,
+        "evidence": [
+          {
+            "sourceId": "src_office",
+            "quote": "I can't give any discount without him. Even five percent, I send him a WhatsApp and wait.",
+            "location": "L16",
+            "speakerRole": "Office worker",
+            "verified": true,
+            "matchedLocation": "L16"
+          }
+        ],
+        "editedBy": null
+      },
+      {
+        "id": "step_send",
+        "type": "task",
+        "label": "Send quote",
+        "description": "The office emails the quote. The sheet shows most jobs taking several days from the request, not the same day.",
+        "actorId": "actor_office",
+        "tool": "email",
+        "isManual": false,
+        "waitTime": "3-5 days",
+        "evidence": [
+          {
+            "sourceId": "src_owner",
+            "quote": "When a client calls, I go and measure the same week, and the quote goes out the same day after that.",
+            "location": "L4",
+            "speakerRole": "Owner",
+            "verified": true,
+            "matchedLocation": "L4"
+          },
+          {
+            "sourceId": "src_quotes",
+            "quote": "Q-1045 | Rua Nova | 2026-01-20 | 2026-01-22 | 2026-01-26 | 6 | no | 3 | owner | whatsapp photo",
+            "location": "R6",
+            "speakerRole": null,
+            "verified": true,
+            "matchedLocation": "R6"
+          }
+        ],
+        "editedBy": null
+      },
+      {
+        "id": "step_deposit",
+        "type": "task",
+        "label": "Take the deposit",
+        "description": "The office checks the bank and only then tells the workshop to start. There is no shared list.",
+        "actorId": "actor_office",
+        "tool": "excel",
+        "isManual": true,
+        "waitTime": null,
+        "evidence": [
+          {
+            "sourceId": "src_office",
+            "quote": "I say start when I see the payment. There is no shared list. I walk over or I shout across.",
+            "location": "L22",
+            "speakerRole": "Office worker",
+            "verified": true,
+            "matchedLocation": "L22"
+          }
+        ],
+        "editedBy": null
+      },
+      {
+        "id": "step_handoff",
+        "type": "task",
+        "label": "Walk quote to workshop",
+        "description": "When the client accepts, the office prints the quote and walks it to the workshop with the owner's sketch.",
+        "actorId": "actor_office",
+        "tool": "paper",
+        "isManual": true,
+        "waitTime": null,
+        "evidence": [
+          {
+            "sourceId": "src_office",
+            "quote": "When the client accepts, I print the quote and walk it to the workshop.",
+            "location": "L20",
+            "speakerRole": "Office worker",
+            "verified": true,
+            "matchedLocation": "L20"
+          }
+        ],
+        "editedBy": null
+      },
+      {
+        "id": "step_match",
+        "type": "decision",
+        "label": "Sketch matches quote?",
+        "description": "The workshop compares the printed quote with the owner's sketch before cutting.",
+        "actorId": "actor_workshop",
+        "tool": "paper",
+        "isManual": true,
+        "waitTime": null,
+        "evidence": [
+          {
+            "sourceId": "src_workshop",
+            "quote": "We get the printed quote and the owner's sketch. Very often the sketch doesn't match the quote.",
+            "location": "L4",
+            "speakerRole": "Workshop worker",
+            "verified": true,
+            "matchedLocation": "L4"
+          }
+        ],
+        "editedBy": null
+      },
+      {
+        "id": "step_rework",
+        "type": "task",
+        "label": "Measure again",
+        "description": "If the sketch and the quote disagree, the workshop calls the owner or measures again. That is about half a day, about once a week.",
+        "actorId": "actor_workshop",
+        "tool": "paper",
+        "isManual": true,
+        "waitTime": "half a day",
+        "evidence": [
+          {
+            "sourceId": "src_workshop",
+            "quote": "Then we call the owner or go measure again ourselves. That's half a day lost, maybe once a week.",
+            "location": "L6",
+            "speakerRole": "Workshop worker",
+            "verified": true,
+            "matchedLocation": "L6"
+          }
+        ],
+        "editedBy": null
+      },
+      {
+        "id": "step_produce",
+        "type": "task",
+        "label": "Start production",
+        "description": "Cutting starts when the office says the deposit is paid. The cutting list stays on paper on the wall.",
+        "actorId": "actor_workshop",
+        "tool": "paper",
+        "isManual": true,
+        "waitTime": null,
+        "evidence": [
+          {
+            "sourceId": "src_workshop",
+            "quote": "Nobody tells us the deposit is paid, we find out when the office says start.",
+            "location": "L10",
+            "speakerRole": "Workshop worker",
+            "verified": true,
+            "matchedLocation": "L10"
+          },
+          {
+            "sourceId": "src_workshop",
+            "quote": "We keep the cutting list on paper on the wall.",
+            "location": "L12",
+            "speakerRole": "Workshop worker",
+            "verified": true,
+            "matchedLocation": "L12"
+          }
+        ],
+        "editedBy": null
+      },
+      {
+        "id": "step_end",
+        "type": "end",
+        "label": "Order in production",
+        "description": "The job is being cut in the workshop.",
+        "actorId": "actor_workshop",
+        "tool": "none",
+        "isManual": false,
+        "waitTime": null,
+        "evidence": [],
+        "editedBy": null
+      }
+    ],
+    "flows": [
+      { "id": "flow_1", "from": "step_start", "to": "step_measure", "label": null, "isLoopBack": false },
+      { "id": "flow_2", "from": "step_measure", "to": "step_check", "label": null, "isLoopBack": false },
+      { "id": "flow_complete", "from": "step_check", "to": "step_prepare", "label": "Complete", "isLoopBack": false },
+      { "id": "flow_missing", "from": "step_check", "to": "step_measure", "label": "Measurements missing", "isLoopBack": true },
+      { "id": "flow_prices", "from": "step_prepare", "to": "step_prices", "label": null, "isLoopBack": false },
+      { "id": "flow_approve", "from": "step_prices", "to": "step_approve", "label": null, "isLoopBack": false },
+      { "id": "flow_send", "from": "step_approve", "to": "step_send", "label": null, "isLoopBack": false },
+      { "id": "flow_deposit", "from": "step_send", "to": "step_deposit", "label": null, "isLoopBack": false },
+      { "id": "flow_handoff", "from": "step_deposit", "to": "step_handoff", "label": null, "isLoopBack": false },
+      { "id": "flow_match", "from": "step_handoff", "to": "step_match", "label": null, "isLoopBack": false },
+      { "id": "flow_ok", "from": "step_match", "to": "step_produce", "label": "Sketch matches", "isLoopBack": false },
+      { "id": "flow_differs", "from": "step_match", "to": "step_rework", "label": "Sketch differs", "isLoopBack": false },
+      { "id": "flow_rework_back", "from": "step_rework", "to": "step_match", "label": "Measured again", "isLoopBack": true },
+      { "id": "flow_end", "from": "step_produce", "to": "step_end", "label": null, "isLoopBack": false }
+    ]
+  },
+  "contradictions": [
+    {
+      "id": "con_turnaround",
+      "topic": "Quote turnaround",
+      "statementA": {
+        "claim": "The quote goes out the same day as the measurement.",
+        "evidence": [
+          {
+            "sourceId": "src_owner",
+            "quote": "When a client calls, I go and measure the same week, and the quote goes out the same day after that.",
+            "location": "L4",
+            "speakerRole": "Owner",
+            "verified": true,
+            "matchedLocation": "L4"
+          }
+        ]
+      },
+      "statementB": {
+        "claim": "A quote usually takes three to five days, and the quotes sheet shows jobs taking four to six days.",
+        "evidence": [
+          {
+            "sourceId": "src_office",
+            "quote": "A quote usually takes three to five days, more if he's busy.",
+            "location": "L8",
+            "speakerRole": "Office worker",
+            "verified": true,
+            "matchedLocation": "L8"
+          },
+          {
+            "sourceId": "src_quotes",
+            "quote": "Q-1042 | Cafe Largo | 2026-01-09 | 2026-01-10 | 2026-01-13 | 4 | no | 5 | owner | whatsapp photo",
+            "location": "R3",
+            "speakerRole": null,
+            "verified": true,
+            "matchedLocation": "R3"
+          },
+          {
+            "sourceId": "src_quotes",
+            "quote": "Q-1047 | Loft east | 2026-01-27 | 2026-01-29 | 2026-02-02 | 6 | no | 5 | owner | whatsapp photo",
+            "location": "R8",
+            "speakerRole": null,
+            "verified": true,
+            "matchedLocation": "R8"
+          }
+        ]
+      },
+      "whyItMatters": "The owner will tell a client the quote is immediate. The office and the sheet say the client usually waits most of a week, so that promise is already wrong.",
+      "severity": "high",
+      "relatedStepIds": ["step_measure", "step_prepare", "step_send"],
+      "questionToResolve": "Sit with the owner and the quotes sheet, and ask which jobs he would still call same-day.",
+      "editedBy": null
+    },
+    {
+      "id": "con_measurements",
+      "topic": "Measurement completeness",
+      "statementA": {
+        "claim": "Paper measurements are quick and good enough.",
+        "evidence": [
+          {
+            "sourceId": "src_owner",
+            "quote": "I take the measurements on paper, it's quick, I've done it for twenty years.",
+            "location": "L6",
+            "speakerRole": "Owner",
+            "verified": true,
+            "matchedLocation": "L6"
+          }
+        ]
+      },
+      "statementB": {
+        "claim": "Half the sheets are missing a measurement, the sketch often does not match the quote, and the sheet marks 7 of 12 quotes incomplete.",
+        "evidence": [
+          {
+            "sourceId": "src_office",
+            "quote": "Half the time a measurement is missing, the height of the wall or the socket positions, so I have to ask him again and he's on site, so I wait.",
+            "location": "L6",
+            "speakerRole": "Office worker",
+            "verified": true,
+            "matchedLocation": "L6"
+          },
+          {
+            "sourceId": "src_workshop",
+            "quote": "We get the printed quote and the owner's sketch. Very often the sketch doesn't match the quote.",
+            "location": "L4",
+            "speakerRole": "Workshop worker",
+            "verified": true,
+            "matchedLocation": "L4"
+          },
+          {
+            "sourceId": "src_quotes",
+            "quote": "Q-1041 | Hotel Mira | 2026-01-06 | 2026-01-08 | 2026-01-12 | 6 | no | 0 |  | paper",
+            "location": "R2",
+            "speakerRole": null,
+            "verified": true,
+            "matchedLocation": "R2"
+          }
+        ]
+      },
+      "whyItMatters": "Missing measurements send the office back to the owner and send the workshop back to the site. That is the rework loop, and it is invisible in the owner's account.",
+      "severity": "high",
+      "relatedStepIds": ["step_measure", "step_check", "step_match", "step_rework"],
+      "questionToResolve": "Ask the owner to fill one job on a required measurement form and see which fields he currently leaves blank.",
+      "editedBy": null
+    },
+    {
+      "id": "con_discount",
+      "topic": "Discount authority",
+      "statementA": {
+        "claim": "The office can decide small discounts on their own.",
+        "evidence": [
+          {
+            "sourceId": "src_owner",
+            "quote": "Discounts, the office can decide small ones on their own.",
+            "location": "L16",
+            "speakerRole": "Owner",
+            "verified": true,
+            "matchedLocation": "L16"
+          }
+        ]
+      },
+      "statementB": {
+        "claim": "The office cannot give any discount without the owner. On the sheet, every discount, including 3% and 5%, is approved by the owner.",
+        "evidence": [
+          {
+            "sourceId": "src_office",
+            "quote": "I can't give any discount without him. Even five percent, I send him a WhatsApp and wait.",
+            "location": "L16",
+            "speakerRole": "Office worker",
+            "verified": true,
+            "matchedLocation": "L16"
+          },
+          {
+            "sourceId": "src_quotes",
+            "quote": "Q-1045 | Rua Nova | 2026-01-20 | 2026-01-22 | 2026-01-26 | 6 | no | 3 | owner | whatsapp photo",
+            "location": "R6",
+            "speakerRole": null,
+            "verified": true,
+            "matchedLocation": "R6"
+          },
+          {
+            "sourceId": "src_quotes",
+            "quote": "Q-1042 | Cafe Largo | 2026-01-09 | 2026-01-10 | 2026-01-13 | 4 | no | 5 | owner | whatsapp photo",
+            "location": "R3",
+            "speakerRole": null,
+            "verified": true,
+            "matchedLocation": "R3"
+          }
+        ]
+      },
+      "whyItMatters": "A small discount still waits on one person. The rule the owner described is not the rule the office follows, so a client is waiting on a message.",
+      "severity": "high",
+      "relatedStepIds": ["step_approve"],
+      "questionToResolve": "Agree which discounts the office can approve without a message, and write that rule down.",
+      "editedBy": null
+    }
+  ],
+  "problems": [
+    {
+      "id": "prob_measurements",
+      "title": "Incomplete measurements cause a rework loop",
+      "type": "rework_loop",
+      "description": "The office often waits for a missing height or socket position, and the workshop loses about half a day when the sketch does not match the quote.",
+      "relatedStepIds": ["step_measure", "step_check", "step_rework"],
+      "frequency": "weekly",
+      "timeImpact": "high",
+      "mentionedByRoles": ["Owner", "Office worker", "Workshop worker"],
+      "evidence": [
+        {
+          "sourceId": "src_office",
+          "quote": "Half the time a measurement is missing, the height of the wall or the socket positions, so I have to ask him again and he's on site, so I wait.",
+          "location": "L6",
+          "speakerRole": "Office worker",
+          "verified": true,
+          "matchedLocation": "L6"
+        },
+        {
+          "sourceId": "src_workshop",
+          "quote": "Then we call the owner or go measure again ourselves. That's half a day lost, maybe once a week.",
+          "location": "L6",
+          "speakerRole": "Workshop worker",
+          "verified": true,
+          "matchedLocation": "L6"
+        }
+      ],
+      "recommendation": {
+        "category": "existing_tool",
+        "suggestedSolution": "A structured measurement form the owner fills on site, with required fields for wall height and socket positions, sent to the office before he leaves.",
+        "rationale": "The gap is missing fields at the visit, not a missing algorithm. An off-the-shelf form fixes the handoff the office already asked for.",
+        "effort": "low"
+      },
+      "score": 9,
+      "rank": 1,
+      "scoreBreakdown": {
+        "frequency": 2,
+        "timeImpact": 3,
+        "mentions": 3,
+        "evidenceBonus": 1
+      },
+      "editedBy": null
+    },
+    {
+      "id": "prob_owner",
+      "title": "The owner is the only person who can unblock a job",
+      "type": "single_point_of_failure",
+      "description": "Discounts, missing measurements and the meaning of the sketch all wait on the owner. If he is away, the workshop says nothing moves.",
+      "relatedStepIds": ["step_approve", "step_measure", "step_match"],
+      "frequency": "weekly",
+      "timeImpact": "high",
+      "mentionedByRoles": ["Office worker", "Workshop worker"],
+      "evidence": [
+        {
+          "sourceId": "src_workshop",
+          "quote": "If the owner is away, nothing moves. He's the only one who knows the details.",
+          "location": "L14",
+          "speakerRole": "Workshop worker",
+          "verified": true,
+          "matchedLocation": "L14"
+        },
+        {
+          "sourceId": "src_office",
+          "quote": "I can't give any discount without him. Even five percent, I send him a WhatsApp and wait.",
+          "location": "L16",
+          "speakerRole": "Office worker",
+          "verified": true,
+          "matchedLocation": "L16"
+        }
+      ],
+      "recommendation": {
+        "category": "digitise_first",
+        "suggestedSolution": "Write the approval rules and the job details the workshop needs into a place the office and the workshop can both open.",
+        "rationale": "Automating a path that only one person understands would copy the bottleneck. The rules have to be consistent before any tool will help.",
+        "effort": "medium"
+      },
+      "score": 8,
+      "rank": 2,
+      "scoreBreakdown": {
+        "frequency": 2,
+        "timeImpact": 3,
+        "mentions": 2,
+        "evidenceBonus": 1
+      },
+      "editedBy": null
+    },
+    {
+      "id": "prob_retype",
+      "title": "Measurements and supplier prices are retyped by hand",
+      "type": "repetitive_task",
+      "description": "Every quote, the office types the measurement sheet into Excel and copies material prices out of the supplier PDF.",
+      "relatedStepIds": ["step_prepare", "step_prices"],
+      "frequency": "daily",
+      "timeImpact": "medium",
+      "mentionedByRoles": ["Office worker"],
+      "evidence": [
+        {
+          "sourceId": "src_office",
+          "quote": "I get the owner's paper sheet, sometimes a photo on WhatsApp, and I type everything into the Excel template.",
+          "location": "L4",
+          "speakerRole": "Office worker",
+          "verified": true,
+          "matchedLocation": "L4"
+        },
+        {
+          "sourceId": "src_office",
+          "quote": "Every quote I copy the material prices from the supplier PDF by hand.",
+          "location": "L12",
+          "speakerRole": "Office worker",
+          "verified": true,
+          "matchedLocation": "L12"
+        }
+      ],
+      "recommendation": {
+        "category": "ai_or_custom",
+        "suggestedSolution": "Read the supplier PDF and the measurement photo into the quote sheet, and let the office worker check the result before it is sent.",
+        "rationale": "The copying is the same on every quote. Extraction is worth it once the measurement form has made the inputs consistent.",
+        "effort": "medium"
+      },
+      "score": 7,
+      "rank": 3,
+      "scoreBreakdown": {
+        "frequency": 3,
+        "timeImpact": 2,
+        "mentions": 1,
+        "evidenceBonus": 1
+      },
+      "editedBy": null
+    },
+    {
+      "id": "prob_deposit",
+      "title": "The workshop is not told when the deposit is paid",
+      "type": "missing_information",
+      "description": "The workshop finds out it can start only when the office walks over or shouts. There is no shared status.",
+      "relatedStepIds": ["step_deposit", "step_handoff", "step_produce"],
+      "frequency": "weekly",
+      "timeImpact": "medium",
+      "mentionedByRoles": ["Workshop worker"],
+      "evidence": [
+        {
+          "sourceId": "src_workshop",
+          "quote": "Nobody tells us the deposit is paid, we find out when the office says start.",
+          "location": "L10",
+          "speakerRole": "Workshop worker",
+          "verified": true,
+          "matchedLocation": "L10"
+        },
+        {
+          "sourceId": "src_office",
+          "quote": "I say start when I see the payment. There is no shared list. I walk over or I shout across.",
+          "location": "L22",
+          "speakerRole": "Office worker",
+          "verified": true,
+          "matchedLocation": "L22"
+        }
+      ],
+      "recommendation": {
+        "category": "existing_tool",
+        "suggestedSolution": "A shared status the office sets when the deposit arrives, next to the workshop's cutting list.",
+        "rationale": "The fact already exists in the office. The workshop only needs to see it. A shared board is enough.",
+        "effort": "low"
+      },
+      "score": 6,
+      "rank": 4,
+      "scoreBreakdown": {
+        "frequency": 2,
+        "timeImpact": 2,
+        "mentions": 1,
+        "evidenceBonus": 1
+      },
+      "editedBy": null
+    }
+  ],
+  "assumptions": [
+    {
+      "id": "assumption_clock",
+      "statement": "The clock for \"same day\" is not defined.",
+      "basis": "The owner starts the clock after he measures. The sheet counts days from the request to the sent date, and its two fastest rows are 1 day, not 0. Nobody said whether those mean the same thing.",
+      "questionForNextInterview": "Ask the owner whether same day means the day of the phone call or the day he measures.",
+      "editedBy": null
+    },
+    {
+      "id": "assumption_fitters",
+      "statement": "Installation is missing from the map.",
+      "basis": "The owner and the workshop mention two fitters who install, and no fitter was interviewed, so the map stops when cutting starts.",
+      "questionForNextInterview": "Ask a fitter what they receive on site and what is usually wrong when they get there.",
+      "editedBy": null
+    }
+  ]
+}

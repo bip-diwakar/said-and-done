@@ -1,0 +1,46 @@
+Interviewer: Can you walk me through what you do when a new quote comes in?
+Office worker: The owner measures on site, then the sheet lands on my desk.
+Interviewer: What does that sheet look like?
+Office worker: I get the owner's paper sheet, sometimes a photo on WhatsApp, and I type everything into the Excel template.
+Interviewer: Is the sheet usually complete?
+Office worker: Half the time a measurement is missing, the height of the wall or the socket positions, so I have to ask him again and he's on site, so I wait.
+Interviewer: How long does a quote take from the first call?
+Office worker: A quote usually takes three to five days, more if he's busy.
+Interviewer: What are you doing in those days?
+Office worker: Waiting for the missing number, then building the quote. The same-day version is rare.
+Interviewer: Where do the prices come from?
+Office worker: Every quote I copy the material prices from the supplier PDF by hand.
+Interviewer: Is there a price list in the spreadsheet already?
+Office worker: There is an old one. The supplier changes prices, so I do not trust it. I open the latest PDF and type the lines again.
+Interviewer: Who can give a discount?
+Office worker: I can't give any discount without him. Even five percent, I send him a WhatsApp and wait.
+Interviewer: Even for a regular client?
+Office worker: Even then. He said the office could decide small ones, but in practice I never do. I wait for his yes.
+Interviewer: What happens when the client accepts?
+Office worker: When the client accepts, I print the quote and walk it to the workshop.
+Interviewer: Do you tell the workshop that the deposit has been paid?
+Office worker: I say start when I see the payment. There is no shared list. I walk over or I shout across.
+Interviewer: How do you know the deposit is in?
+Office worker: I check the bank, then I write it on the printed quote. If I am on the phone, the workshop waits.
+Interviewer: What else slows you down?
+Office worker: Chasing the owner. He is on site, the phone is in his pocket, and the quote sits here.
+Interviewer: How many quotes are open this week?
+Office worker: Twelve in the current sheet. I could show you the dates.
+Interviewer: What is on that sheet?
+Office worker: Quote number, the job name, when they called, when he measured, when I sent it, how many days that took, whether the measurements were complete, any discount, who approved it, and whether the measurements arrived on paper or as a photo.
+Interviewer: And the days column, roughly?
+Office worker: Most of them are three, four, five, six days. A couple went out the next day. Almost none the same day.
+Interviewer: What would make this faster?
+Office worker: A form he fills on site, with every measurement required before he can send it. And prices that are not typed from a PDF.
+Interviewer: Where does the finished quote go?
+Office worker: Email to the client. I keep the Excel file. He does not open it.
+Interviewer: What do you do with a quote that is refused?
+Office worker: I mark it and leave it in the sheet. We rarely delete a row.
+Interviewer: Do you ever start a quote before he has been on site?
+Office worker: No. Without his sheet I have nothing to type.
+Interviewer: Who else touches the spreadsheet?
+Office worker: Only me. If I am off, the quotes wait.
+Interviewer: Anything else we should know?
+Office worker: The fitters are not in this. They only see the job once the workshop has cut it.
+Interviewer: Thank you. We will set this next to what the owner told us about the same day.
+Office worker: Please do. I would rather you heard it from the sheet than from me alone.

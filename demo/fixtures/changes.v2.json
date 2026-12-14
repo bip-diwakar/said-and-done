@@ -1,0 +1,35 @@
+{
+  "lines": [
+    "+5 steps",
+    "+3 contradictions: Quote turnaround, Measurement completeness, Discount authority",
+    "\"Incomplete measurements cause a rework loop\" is #1"
+  ],
+  "stepsAdded": [
+    "Measurements complete?",
+    "Copy supplier prices",
+    "Walk quote to workshop",
+    "Sketch matches quote?",
+    "Measure again"
+  ],
+  "stepsRemoved": [],
+  "stepsRelabelled": [],
+  "contradictionsAdded": [
+    "Quote turnaround",
+    "Measurement completeness",
+    "Discount authority"
+  ],
+  "contradictionsRemoved": [],
+  "problemsAdded": [
+    "Incomplete measurements cause a rework loop",
+    "The owner is the only person who can unblock a job",
+    "Measurements and supplier prices are retyped by hand",
+    "The workshop is not told when the deposit is paid"
+  ],
+  "problemsRemoved": [],
+  "rankChanges": [],
+  "assumptionsAdded": [
+    "The clock for \"same day\" is not defined",
+    "Installation is missing from the map"
+  ],
+  "assumptionsRemoved": ["Same-day quote path is only the owner's account"]
+}
