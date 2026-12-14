@@ -1,0 +1,50 @@
+{
+  "name": "said-and-done",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "prisma generate && prisma migrate deploy && next build",
+    "start": "next start",
+    "lint": "eslint",
+    "seed": "node --env-file=.env --import tsx prisma/seed.ts",
+    "db:reset": "prisma migrate reset --force && npm run seed",
+    "ai:models": "node --env-file=.env scripts/list-models.mjs",
+    "postinstall": "prisma generate",
+    "db:copy-from-sqlite": "node --env-file=.env scripts/copy-sqlite-to-postgres.mjs"
+  },
+  "prisma": {
+    "seed": "node --env-file=.env --import tsx prisma/seed.ts"
+  },
+  "dependencies": {
+    "@cursor/sdk": "^1.5.6",
+    "@prisma/client": "^6.19.3",
+    "iron-session": "^9.1.1",
+    "jszip": "^3.10.2",
+    "mammoth": "^1.13.1",
+    "next": "16.5.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "unpdf": "^3.0.0",
+    "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@tailwindcss/turbopack": "4.3.3",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^10",
+    "eslint-config-next": "16.5.1",
+    "prisma": "^6.19.3",
+    "tailwindcss": "4.3.3",
+    "tsx": "^4.23.15",
+    "typescript": "^5"
+  },
+  "allowScripts": {
+    "prisma@6.19.3": true,
+    "@prisma/client@6.19.3": true,
+    "@prisma/engines@6.19.3": true,
+    "esbuild@0.28.2": true
+  }
+}
