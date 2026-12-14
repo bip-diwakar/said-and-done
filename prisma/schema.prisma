@@ -1,0 +1,105 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  // Neon on Vercel: pooled connection for the app, direct connection for migrations.
+  url       = env("DATABASE_URL")
+  directUrl = env("DATABASE_URL_UNPOOLED")
+}
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  name         String
+  passwordHash String
+  role         String   @default("Consultant")
+  onboardedAt  DateTime?
+  createdAt    DateTime @default(now())
+  clients      Client[]
+  google       GoogleAccount?
+  apiTokens    ApiToken[]
+}
+
+// Personal tokens for AI coding tools (MCP). Only a hash is stored.
+model ApiToken {
+  id         String    @id @default(cuid())
+  userId     String
+  user       User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  name       String
+  tokenHash  String    @unique
+  createdAt  DateTime  @default(now())
+  lastUsedAt DateTime?
+}
+
+// A consultant's own Google connection (read-only Gmail and Drive). Tokens are encrypted.
+model GoogleAccount {
+  id           String   @id @default(cuid())
+  userId       String   @unique
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  email        String
+  refreshToken String
+  accessToken  String?
+  expiresAt    DateTime?
+  scope        String
+  createdAt    DateTime @default(now())
+}
+
+model Client {
+  id         String    @id @default(cuid())
+  name       String
+  industry   String?
+  focus      String?
+  shareToken String?   @unique
+  analysing  Boolean   @default(false)
+  analysisError String?
+  analysisStartedAt DateTime?
+  website    String?
+  briefJson  String?
+  briefStatus String   @default("none")
+  ingestKey  String?   @unique
+  archivedAt DateTime?
+  createdAt  DateTime  @default(now())
+  ownerId    String?
+  owner      User?     @relation(fields: [ownerId], references: [id])
+  sources    Source[]
+  versions   Version[]
+}
+
+model Source {
+  id               String   @id @default(cuid())
+  clientId         String
+  client           Client   @relation(fields: [clientId], references: [id], onDelete: Cascade)
+  kind             String
+  title            String
+  speakerRole      String?
+  content          String
+  originalFilename String?
+  origin           String   @default("upload")
+  mimeType         String?
+  addedBy          String
+  createdAt        DateTime @default(now())
+}
+
+model Version {
+  id              String    @id @default(cuid())
+  clientId        String
+  client          Client    @relation(fields: [clientId], references: [id], onDelete: Cascade)
+  number          Int
+  status          String
+  diagnosisJson   String
+  changesJson     String
+  sourceIdsJson   String
+  triggerSourceId String?
+  triggeredBy     String
+  approvedBy      String?
+  approvedAt      DateTime?
+  model           String
+  durationMs      Int
+  fromCache       Boolean   @default(false)
+  createdAt       DateTime  @default(now())
+
+  @@unique([clientId, number])
+}
+
